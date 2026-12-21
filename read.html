@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rust Blade — Reader</title>
+<meta name="claude:search" content="Manga reader for Rust Blade chapters: page-by-page right-to-left reading or one long scroll, with zoom, a page grid and saved progress. Dark screen with rust-orange controls.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/reader.css">
+</head>
+<body class="reader">
+<div id="slash" aria-hidden="true"><i class="slash-a"></i><i class="slash-b"></i><b class="slash-line"></b></div>
+
+<header class="r-top" id="rTop">
+  <a class="r-back" href="index.html#chapters" data-slash aria-label="Back to Rust Blade home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+    <img src="assets/img/logo.png" alt="Rust Blade">
+  </a>
+  <div class="r-title"><span id="rChNum">Chapter 1</span><strong id="rChTitle">Hollow Ren</strong></div>
+  <div class="r-tools">
+    <button class="r-btn" id="btnMode" type="button" aria-label="Switch reading mode" title="Reading mode (M)">
+      <svg class="ic-page" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg class="ic-scroll" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v8h10V2M7 22v-8h10v8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span id="modeLabel">Pages</span>
+    </button>
+    <button class="r-btn" id="btnDir" type="button" aria-label="Switch page direction" title="Page direction">
+      <span id="dirLabel">Right → left</span>
+    </button>
+    <button class="r-btn r-icon" id="btnFull" type="button" aria-label="Full screen" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="r-stage" id="stage" tabindex="-1">
+  <!-- paged mode -->
+  <div class="r-pages" id="pages" aria-live="polite">
+    <div class="r-zone r-zone-left" id="zoneLeft" aria-hidden="true"></div>
+    <div class="r-zone r-zone-right" id="zoneRight" aria-hidden="true"></div>
+  </div>
+  <!-- scroll mode -->
+  <div class="r-strip" id="strip"></div>
+
+  <!-- end of chapter -->
+  <section class="r-end" id="endCard" hidden>
+    <canvas id="endEmbers" class="embers" aria-hidden="true"></canvas>
+    <div class="r-end-inner">
+      <p class="r-end-kicker">End of Chapter <span id="endNum">1</span></p>
+      <h2 id="endTitle">Hollow Ren</h2>
+      <div class="r-end-next" id="endNext"></div>
+      <div class="r-end-actions">
+        <button class="btn btn-ghost" id="btnRestart" type="button">Read again</button>
+        <a class="btn btn-fire" href="index.html#chapters" data-slash><span>All chapters</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="r-bottom" id="rBottom">
+  <button class="r-arrow" id="btnPrev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <div class="r-scrub">
+    <input type="range" id="scrub" min="1" max="57" value="1" aria-label="Page">
+    <div class="r-scrub-fill" id="scrubFill"></div>
+    <div class="r-scrub-thumb" id="scrubPreview" aria-hidden="true"><img alt=""><span></span></div>
+  </div>
+  <div class="r-count"><span id="pageNow">1</span> / <span id="pageTotal">57</span></div>
+  <button class="r-arrow" id="btnNext" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <button class="r-btn r-icon" id="btnGrid" type="button" aria-label="All pages" title="All pages (G)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+</footer>
+
+<!-- page grid -->
+<div class="r-grid" id="gridPanel" hidden>
+  <div class="r-grid-head"><h2>Chapter <span id="gridNum">1</span> pages</h2><button class="r-btn r-icon" id="gridClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4"/></svg></button></div>
+  <div class="r-grid-list" id="gridList"></div>
+</div>
+
+<div class="r-hint" id="hint" hidden>
+  <p><b>Manga reads right to left.</b> Tap the left side or swipe right for the next page.</p>
+  <button class="btn btn-fire" id="hintOk" type="button"><span>Got it</span></button>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/reader.js"></script>
+</body>
+</html>
