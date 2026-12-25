@@ -160,12 +160,6 @@
   fill($("#reelB"), 17, 30);
 
 
-  /* ---------- duel video: big play button, native controls once playing ---------- */
-  const dv = $("#duelVideo"), dp = $("#duelPlay"), df = $("#duelFrame");
-  if (dv && dp) {
-    dp.addEventListener("click", () => { dv.controls = true; df.classList.add("playing"); dv.play().catch(() => {}); });
-    dv.addEventListener("ended", () => { df.classList.remove("playing"); dv.controls = false; dv.load(); });
-  }
 
   window.RBfx.reveal();
   window.RBfx.tilt();

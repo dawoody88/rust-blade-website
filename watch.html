@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Watch — Rust Blade</title>
+<meta name="claude:search" content="Video page for the Rust Blade manga: watch animated fight scenes in a custom dark player with rust-orange controls, playback speed, full screen and a share button that copies a link to the video or to the current moment.">
+<meta name="description" content="Watch Rust Blade animated: Ren Tetsuno against Tobari Shinsuke.">
+<meta name="theme-color" content="#0c0b0b">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Rust Blade — The duel, animated">
+<meta property="og:description" content="Ren and his stick against Tobari Shinsuke and Breath of Ruin.">
+<meta property="og:image" content="https://dawoody88.github.io/rust-blade-website/assets/video/duel-poster.jpg">
+<meta property="og:url" content="https://dawoody88.github.io/rust-blade-website/watch.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/watch.css">
+</head>
+<body class="watch">
+<div class="grain" aria-hidden="true"></div>
+<div id="slash" aria-hidden="true"><i class="slash-a"></i><i class="slash-b"></i><b class="slash-line"></b></div>
+
+<header class="nav solid" id="nav">
+  <a class="nav-brand" href="index.html" aria-label="Rust Blade home"><img src="assets/img/logo.png" alt="Rust Blade"></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="index.html#story">Story</a>
+    <a class="nav-watch" href="watch.html" aria-current="page">Watch</a>
+    <a href="index.html#chapters">Chapters</a>
+    <a class="nav-cta" href="read.html?c=1" data-slash>Read now</a>
+  </nav>
+</header>
+
+<main class="w-main">
+  <section class="w-stage">
+    <div class="player" id="player" tabindex="0" aria-label="Video player">
+      <video id="vid" playsinline preload="metadata"></video>
+
+      <div class="p-shade" aria-hidden="true"></div>
+      <button class="p-big" id="pBig" type="button" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+      <div class="p-ripple p-ripple-l" id="ripL" aria-hidden="true"><span>« 10s</span></div>
+      <div class="p-ripple p-ripple-r" id="ripR" aria-hidden="true"><span>10s »</span></div>
+      <div class="p-spin" id="pSpin" aria-hidden="true"></div>
+
+      <div class="p-end" id="pEnd" hidden>
+        <p class="p-end-k">Like the fight?</p>
+        <h3>Read how it really goes down</h3>
+        <div class="p-end-a">
+          <button class="btn btn-ghost" id="pReplay" type="button">Watch again</button>
+          <a class="btn btn-fire" href="read.html?c=1" data-slash><span>Read Chapter 1</span></a>
+        </div>
+      </div>
+
+      <div class="p-bar" id="pBar">
+        <div class="p-track" id="pTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="p-buf" id="pBuf"></div>
+          <div class="p-fill" id="pFill"></div>
+          <div class="p-knob" id="pKnob"></div>
+          <div class="p-tip" id="pTip">0:00</div>
+        </div>
+        <div class="p-row">
+          <button class="p-btn" id="bPlay" type="button" aria-label="Play (K)">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="p-btn" id="bBack" type="button" aria-label="Back 10 seconds (J)">
+            <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/><text x="12" y="15.5" font-size="6.5" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg>
+          </button>
+          <button class="p-btn" id="bFwd" type="button" aria-label="Forward 10 seconds (L)">
+            <svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a5 5 0 1 0 5 5h2a7 7 0 1 1-7-7z" fill="currentColor"/><text x="12" y="15.5" font-size="6.5" text-anchor="middle" fill="currentColor" font-family="Arial" font-weight="700">10</text></svg>
+          </button>
+          <div class="p-vol">
+            <button class="p-btn" id="bMute" type="button" aria-label="Mute (M)">
+              <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>
+              <svg class="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.6 3 2.7-2.7-1.2-1.2-2.7 2.7-2.7-2.7-1.2 1.2 2.7 2.7-2.7 2.7 1.2 1.2 2.7-2.7 2.7 2.7 1.2-1.2z" fill="currentColor"/></svg>
+            </button>
+            <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+          </div>
+          <div class="p-time"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></div>
+          <div class="p-sp">
+            <button class="p-btn p-txt" id="bSpeed" type="button" aria-label="Playback speed" aria-haspopup="true">1×</button>
+            <div class="p-menu" id="speedMenu" hidden></div>
+          </div>
+          <button class="p-btn p-share" id="bShare" type="button" aria-label="Share">
+            <svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.6-11 5 1-5 4-10 11-11z" fill="currentColor"/></svg>
+            <span>Share</span>
+          </button>
+          <button class="p-btn" id="bFull" type="button" aria-label="Full screen (F)">
+            <svg class="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            <svg class="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="p-toast" id="pToast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="w-info">
+      <p class="w-kicker" id="wKicker"></p>
+      <h1 id="wTitle"></h1>
+      <p class="w-desc" id="wDesc"></p>
+      <div class="w-actions">
+        <button class="btn btn-fire" id="wShare" type="button"><span>Share video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l7 7-7 7v-4c-5 0-8.5 1.6-11 5 1-5 4-10 11-11z" fill="currentColor"/></svg></button>
+        <a class="btn btn-ghost" href="read.html?c=1" data-slash>Read Chapter 1</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-list" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">All videos</h2>
+    <div class="w-grid" id="wGrid"></div>
+  </section>
+</main>
+
+<!-- share sheet -->
+<div class="share" id="share" hidden>
+  <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="share-head">
+      <h2 id="shareTitle">Share</h2>
+      <button class="p-btn" id="shareClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    </div>
+    <div class="share-apps" id="shareApps"></div>
+    <div class="share-link">
+      <input id="shareUrl" type="text" readonly aria-label="Video link">
+      <button class="btn btn-fire" id="shareCopy" type="button"><span>Copy</span></button>
+    </div>
+    <label class="share-at"><input type="checkbox" id="shareAt"> Start at <b id="shareAtTime">0:00</b></label>
+  </div>
+</div>
+
+<footer class="foot">
+  <img src="assets/img/logo.png" alt="Rust Blade" class="foot-logo">
+  <p>© 2026 Rust Blade. All rights reserved. Story and art may not be reposted.</p>
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="read.html?c=1" data-slash>Read Chapter 1</a></nav>
+</footer>
+
+<script src="assets/js/videos.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/watch.js"></script>
+</body>
+</html>

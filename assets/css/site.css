@@ -87,7 +87,7 @@ body.loading{overflow:hidden}
 .nav-links a:not(.nav-cta):hover::after{transform:scaleX(1);transform-origin:left}
 .nav-cta{background:var(--bone);color:var(--ink);padding:10px 16px!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background .2s}
 .nav-cta:hover{background:var(--ember)}
-@media (max-width:640px){.nav-links a:not(.nav-cta){display:none}.nav-brand img{height:34px}}
+@media (max-width:640px){.nav-links a:not(.nav-cta):not(.nav-watch){display:none}.nav-links a.nav-watch{color:var(--ember)}.nav-brand img{height:34px}}
 
 /* ---------- buttons ---------- */
 .btn{--h:58px;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 28px;font:600 19px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;position:relative;isolation:isolate;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .25s var(--ease)}
@@ -282,15 +282,3 @@ body.loading .hero-copy *{animation-play-state:paused}
   .blade-img{--bx:0;--br:-4deg;--bo:1}
 }
 
-/* ---------- duel video ---------- */
-.duel{padding:clamp(70px,10vw,140px) clamp(20px,6vw,90px);background:radial-gradient(60% 60% at 50% 60%,rgba(181,82,10,.22),transparent 70%),#0a0909}
-.duel-head{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
-.duel-head h2{font-size:clamp(48px,7.5vw,110px)}
-.duel-head p{margin:14px auto 0;max-width:46ch;color:#d4cdc3;font-size:clamp(18px,1.6vw,21px)}
-.duel-frame{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:848/480;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px rgba(233,131,58,.35),0 0 60px rgba(233,131,58,.15);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
-.duel-frame video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
-.duel-play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;border:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));color:var(--bone);cursor:pointer;font:600 18px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;transition:background .3s}
-.duel-play svg{width:84px;height:84px;padding:22px;background:var(--rust);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%);transition:transform .3s var(--ease),background .3s}
-.duel-play:hover svg{transform:scale(1.1);background:var(--ember)}
-.duel-play:hover{background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.4))}
-.duel-frame.playing .duel-play{opacity:0;pointer-events:none}
